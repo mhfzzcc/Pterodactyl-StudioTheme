@@ -6,7 +6,7 @@
 
 *Liquid Glass • Zine / Manga Editorial • 1-Click Switcher • Rotating Typewriter • Admin Studio*
 
-[![Panel](https://img.shields.io/badge/Pterodactyl-1.x-111111?style=for-the-badge&logo=linux&logoColor=ffd000)](#)
+[![Panel](https://img.shields.io/badge/Pterodactyl-1.x-111111?style=for-the-badge&logo=linux&logoColor=ffd000)](https://github.com/mhfzzcc/Pterodactyl-StudioTheme)
 [![Themes](https://img.shields.io/badge/Themes-Liquid%20Glass%20%7C%20Zine-38bdf8?style=for-the-badge)](#fitur-unggulan)
 [![Workflow](https://img.shields.io/badge/Build-Zero%20Yarn%20Rebuild-10b981?style=for-the-badge)](#instalasi-cepat)
 [![Telemetry](https://img.shields.io/badge/VPS%20API-Live%205s%20Poll-f59e0b?style=for-the-badge)](#kebutuhan-minimum-vps-anti-lag)
@@ -63,7 +63,7 @@
 ## Struktur Repository
 
 ```text
-hfzz-theme-studio/
+Pterodactyl-StudioTheme/
 ├── README.md
 ├── install.sh
 ├── .gitignore
@@ -104,17 +104,17 @@ hfzz-theme-studio/
 ### 1. Clone & jalankan installer
 
 ```bash
-git clone [https://github.com/](https://github.com/)<USERNAME>/<REPO_NAME>.git /tmp/hfzz-theme-studio
-cd /tmp/hfzz-theme-studio
+git clone [https://github.com/mhfzzcc/Pterodactyl-StudioTheme.git](https://github.com/mhfzzcc/Pterodactyl-StudioTheme.git) /tmp/pterodactyl-studio-theme
+cd /tmp/pterodactyl-studio-theme
 sudo bash install.sh /var/www/pterodactyl
 ```
 
 ### 2. Install dari arsip `.tar.gz` (opsional)
 
 ```bash
-mkdir -p /tmp/hfzz-theme-studio
-tar -xzf hfzz-theme-studio-bundle.tar.gz -C /tmp/hfzz-theme-studio
-sudo bash /tmp/hfzz-theme-studio/install.sh /var/www/pterodactyl
+mkdir -p /tmp/pterodactyl-studio-theme
+tar -xzf hfzz-theme-studio-bundle.tar.gz -C /tmp/pterodactyl-studio-theme
+sudo bash /tmp/pterodactyl-studio-theme/install.sh /var/www/pterodactyl
 ```
 
 ---
@@ -183,7 +183,7 @@ Endpoint `/liquid-api/vps-info` harus mengembalikan `401` saat belum login dan J
 - **Backup otomatis:** `install.sh` menyimpan salinan file yang ditimpa ke `/root/theme-studio-backup-<TIMESTAMP>/`.
 - **Update tema:**
   ```bash
-  cd /tmp/hfzz-theme-studio && git pull
+  cd /tmp/pterodactyl-studio-theme && git pull
   sudo bash install.sh /var/www/pterodactyl
   ```
 - **Upgrade Pterodactyl:** Jalankan ulang `sudo bash install.sh /var/www/pterodactyl` setelah upgrade panel, lalu cek kembali `wrapper.blade.php` dan `routes/base.php`.
