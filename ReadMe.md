@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ HFZZ Theme Studio
+# ✦ Theme Studio
 
 **Dual-Theme Engine & Live VPS Telemetry untuk Pterodactyl Panel**
 
