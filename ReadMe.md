@@ -27,7 +27,9 @@
 - [Verifikasi Setelah Install](#verifikasi-setelah-install)
 - [Update, Backup & Rollback](#update-backup--rollback)
 - [Troubleshooting](#troubleshooting)
+- [Checklist Sebelum Upload / Republish](#checklist-sebelum-upload--republish)
 - [Catatan Keamanan](#catatan-keamanan)
+- [Lisensi](#lisensi)
 
 ---
 
@@ -186,15 +188,31 @@ Endpoint `/liquid-api/vps-info` harus mengembalikan `401` saat belum login dan J
   cd /tmp/pterodactyl-studio-theme && git pull
   sudo bash install.sh /var/www/pterodactyl
   ```
+- **Rollback cepat dari backup:**
+  ```bash
+  BACKUP_DIR="/root/theme-studio-backup-<TIMESTAMP>"
+  sudo cp -a "$BACKUP_DIR/." /var/www/pterodactyl/
+  cd /var/www/pterodactyl && sudo -u www-data php artisan route:clear && sudo -u www-data php artisan view:clear
+  ```
 - **Upgrade Pterodactyl:** Jalankan ulang `sudo bash install.sh /var/www/pterodactyl` setelah upgrade panel, lalu cek kembali `wrapper.blade.php` dan `routes/base.php`.
 
 ---
 
 ## Troubleshooting
 
-- **Tampilan lama masih muncul:** Lakukan *hard refresh* atau buka tab *incognito* untuk melewati cache browser.
+- **Tampilan lama masih muncul:** Lakukan *hard refresh* atau buka tab *incognito* untuk melewati cache browser, lalu pastikan `php artisan view:clear` sudah dijalankan.
 - **Gagal simpan di `/admin/liquid-glass`:** Cek permission `public/liquid-theme.json` (`www-data:www-data`, `664`) dan `public/liquid-assets/`.
 - **Kartu VPS muncul di dalam `/server/...`:** Pastikan `liquid-vps.js` versi terbaru ter-load (`200 OK`) dan tidak diblokir *Content-Security-Policy* Nginx.
+- **Font / style terblokir CSP:** Periksa header `Content-Security-Policy` di konfigurasi Nginx jika memakai kebijakan ketat.
+- **Error `Permission denied` di `/tmp`:** Jika sebelumnya menjalankan script dengan `sudo`, bersihkan folder staging memakai `sudo rm -rf /tmp/pterodactyl-studio-theme`.
+
+---
+
+## Checklist Sebelum Upload / Republish
+
+- Hapus `payload/routes/base.php` jika tidak ingin menimpa route bawaan pengguna lain.
+- Cek isi `payload/public/liquid-assets/` agar tidak ada file pribadi yang ikut ter-upload.
+- Tambahkan `.gitignore` untuk mengabaikan `*.bak`, `.DS_Store`, `Thumbs.db`, dan arsip lokal.
 
 ---
 
@@ -202,3 +220,9 @@ Endpoint `/liquid-api/vps-info` harus mengembalikan `401` saat belum login dan J
 
 - Bersihkan data sensitif (IP privat, kredensial, token, atau catatan internal) dari `public/liquid-theme.json` dan `public/liquid-assets/` sebelum *push* ke GitHub.
 - Pertahankan autentikasi sesi pada `/liquid-api/vps-info`.
+
+---
+
+## Lisensi
+
+Gunakan dan modifikasi sesuai kebutuhan panel kamu; sertakan kredit ke repository ini jika me-*republish*.
