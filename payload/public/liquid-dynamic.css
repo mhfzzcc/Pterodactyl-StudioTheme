@@ -1,0 +1,801 @@
+:root {
+  color-scheme: dark;
+  --lg-specular-sheen: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 52%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  --lg-specular-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html, body {
+  background: var(--lg-bg, #050814) !important;
+  overflow-x: clip !important;
+}
+html.lenis, html.lenis body {
+  height: auto !important;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.wrapper {
+  overflow: visible !important;
+}
+
+/* Scroll Progress Bar */
+#lg-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 9999;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--lg-orb1, #0ea5e9), var(--lg-accent, #38bdf8), var(--lg-orb2, #8b5cf6));
+  box-shadow: 0 0 14px rgba(var(--lg-accent-rgb, 56, 189, 248), 0.72);
+  will-change: transform;
+}
+
+/* Ambient + Orb Parallax Layer */
+.liquid-ambient {
+  background: var(--lg-bg, #050814) !important;
+}
+.liquid-ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--lg-bg-image, none);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.liquid-ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: var(--lg-bg-display, none);
+  background: rgba(var(--lg-bg-rgb, 5, 8, 20), var(--lg-bg-dim, 0.45));
+  z-index: 1;
+}
+.liquid-ambient .orb-parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+.liquid-ambient .orb {
+  z-index: 2;
+  opacity: var(--lg-orb-opacity, 0.76) !important;
+  filter: blur(var(--lg-orb-blur, 76px)) !important;
+  will-change: transform;
+  animation-play-state: var(--lg-orb-play, running) !important;
+}
+.liquid-ambient .orb-1 {
+  background: radial-gradient(circle, var(--lg-orb1, #0ea5e9), transparent 68%) !important;
+  animation: lgFloat1 var(--lg-orb-speed, 12s) ease-in-out infinite alternate !important;
+}
+.liquid-ambient .orb-2 {
+  background: radial-gradient(circle, var(--lg-orb2, #8b5cf6), transparent 68%) !important;
+  animation: lgFloat2 calc(var(--lg-orb-speed, 12s) * 1.2) ease-in-out infinite alternate !important;
+}
+.liquid-ambient .orb-3 {
+  background: radial-gradient(circle, var(--lg-orb3, #10b981), transparent 68%) !important;
+  animation: lgFloat3 calc(var(--lg-orb-speed, 12s) * 1.08) ease-in-out infinite alternate !important;
+}
+.liquid-ambient .orb-4 {
+  background: radial-gradient(circle, var(--lg-orb4, #f472b6), transparent 68%) !important;
+  animation: lgFloat4 calc(var(--lg-orb-speed, 12s) * 1.35) ease-in-out infinite alternate !important;
+}
+.liquid-ambient .noise-layer {
+  z-index: 3;
+  display: var(--lg-noise-display, block) !important;
+}
+
+@keyframes lgFloat1 {
+  0%   { transform: translate3d(0, 0, 0) scale(0.92); }
+  50%  { transform: translate3d(18vw, 14vh, 0) scale(1.22); }
+  100% { transform: translate3d(8vw, 24vh, 0) scale(1.05); }
+}
+@keyframes lgFloat2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1.1); }
+  50%  { transform: translate3d(-16vw, 18vh, 0) scale(0.88); }
+  100% { transform: translate3d(-6vw, -8vh, 0) scale(1.18); }
+}
+@keyframes lgFloat3 {
+  0%   { transform: translate3d(0, 0, 0) scale(0.9); }
+  50%  { transform: translate3d(14vw, -16vh, 0) scale(1.24); }
+  100% { transform: translate3d(-10vw, -6vh, 0) scale(1.02); }
+}
+@keyframes lgFloat4 {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+  50%  { transform: translate3d(-12vw, 20vh, 0) scale(0.86); }
+  100% { transform: translate3d(10vw, 10vh, 0) scale(1.2); }
+}
+
+/* ===== True Liquid Glass Cards (1 Lapis Tint + Sheen Putih Tipis) ===== */
+[class*="ServerRow"],
+[class*="GreyRowBox"],
+[class*="ContentBox"],
+[class*="TitledGreyBox"],
+[class*="StatBlock"],
+[class*="LoginFormContainer"] .bg-white,
+form.bg-white,
+.box,
+.nav-tabs-custom {
+  background-color: rgba(8, 14, 30, var(--lg-card-alpha, 0.16)) !important;
+  background-image: var(--lg-specular-sheen) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: var(--lg-radius, 20px) !important;
+  box-shadow: var(--lg-specular-shadow) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* ServerRow: sheen kursor + sheen kaca di atas 1 lapis tint saja */
+[class*="ServerRow"] {
+  position: relative;
+  will-change: transform, opacity;
+  background-color: rgba(8, 14, 30, var(--lg-card-alpha, 0.16)) !important;
+  background-image:
+    radial-gradient(
+      360px circle at var(--lg-mx, 50%) var(--lg-my, 0%),
+      rgba(var(--lg-accent-rgb, 56, 189, 248), 0.18),
+      transparent 60%
+    ),
+    var(--lg-specular-sheen) !important;
+}
+[class*="ServerRow"]:hover {
+  border-color: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.56) !important;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(var(--lg-accent-rgb, 56, 189, 248), 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+/* Header & Footer di dalam kartu tetap bening (tidak menumpuk gelap) */
+[class*="TitledGreyBox"][class*="TitledGreyBox"] > div:first-child,
+.box-header,
+.box-footer {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.main-footer {
+  background-color: rgba(8, 14, 30, calc(var(--lg-card-alpha, 0.16) + 0.08)) !important;
+  background-image: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(175%) !important;
+}
+
+/* File Manager Rows: kaca tipis bening */
+[class*="FileObjectRow"] {
+  background-color: rgba(8, 14, 30, var(--lg-card-alpha, 0.16)) !important;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(calc(var(--lg-blur, 14px) * 0.85)) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 14px) * 0.85)) saturate(185%) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease !important;
+}
+[class*="FileObjectRow"]:hover {
+  background-color: rgba(16, 28, 58, calc(var(--lg-card-alpha, 0.16) + 0.14)) !important;
+  border-color: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.45) !important;
+}
+
+/* Navbar, SubNav & Admin Chrome ikut slider transparansi */
+[class*="NavigationBar"],
+.main-header .logo,
+.main-header .navbar {
+  background-color: rgba(8, 14, 30, calc(var(--lg-card-alpha, 0.16) + 0.10)) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+}
+[class*="SubNavigation"] {
+  background-color: rgba(8, 14, 30, calc(var(--lg-card-alpha, 0.16) + 0.05)) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(185%) !important;
+}
+.main-sidebar,
+.left-side {
+  background-color: rgba(8, 14, 30, calc(var(--lg-card-alpha, 0.16) + 0.22)) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(calc(var(--lg-blur, 14px) + 6px)) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 14px) + 6px)) saturate(190%) !important;
+}
+
+/* Input & Terminal tetap nyaman dibaca meski kartu bening */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.xterm-helper-textarea),
+select,
+textarea:not(.xterm-helper-textarea),
+.form-control,
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background-color: rgba(5, 10, 22, calc(var(--lg-card-alpha, 0.16) + 0.24)) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+}
+[role="dialog"] > div,
+[role="dialog"] [class*="panel"],
+.modal-content {
+  background-color: rgba(10, 16, 36, 0.62) !important;
+  background-image: var(--lg-specular-sheen) !important;
+  backdrop-filter: blur(calc(var(--lg-blur, 14px) + 8px)) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 14px) + 8px)) saturate(195%) !important;
+}
+[data-lg-term="1"] {
+  background: rgba(3, 6, 15, calc(var(--lg-card-alpha, 0.16) + 0.42)) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) !important;
+}
+.xterm-viewport {
+  background-color: transparent !important;
+}
+
+/* Anti Russian-doll nested boxes */
+[class*="ServerRow"] [class*="ServerRow"]:not([class*="StatusIndicator"]):not(.status-bar),
+[class*="GreyRowBox"] [class*="GreyRowBox"],
+[class*="ContentBox"] [class*="ContentBox"],
+[class*="TitledGreyBox"] [class*="TitledGreyBox"],
+[class*="StatBlock"] [class*="StatBlock"],
+[class*="FileObjectRow"] [class*="FileObjectRow"],
+[class*="NavigationBar"] [class*="NavigationBar"],
+[class*="SubNavigation"] [class*="SubNavigation"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* GSAP Word Split Helpers */
+.lg-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.lg-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Warna Aksen Dinamis */
+[class*="SubNavigation"] a.active,
+[class*="SubNavigation"] a[aria-current="page"],
+.sidebar-menu > li.active > a {
+  background: linear-gradient(135deg, rgba(var(--lg-accent-rgb, 56, 189, 248), 0.30), rgba(var(--lg-accent-rgb, 56, 189, 248), 0.12)) !important;
+  border-color: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.45) !important;
+  box-shadow: 0 6px 18px rgba(var(--lg-accent-rgb, 56, 189, 248), 0.22) !important;
+}
+[class*="FileObjectRow"] svg[data-icon="folder"] {
+  color: var(--lg-accent, #38bdf8) !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.xterm-helper-textarea):focus,
+select:focus,
+textarea:not(.xterm-helper-textarea):focus,
+.form-control:focus {
+  border-color: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.78) !important;
+  box-shadow: 0 0 0 3px rgba(var(--lg-accent-rgb, 56, 189, 248), 0.20) !important;
+}
+
+/* Logo Custom via CSS ::before */
+[class*="NavigationBar"] a.font-header,
+.main-header .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+[class*="NavigationBar"] a.font-header::before,
+.main-header .logo::before {
+  content: '';
+  display: var(--lg-logo-display, none);
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background-image: var(--lg-logo-url, none);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Toggle Switch Jelas di Halaman Admin Liquid Glass */
+.lg-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(6, 11, 25, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+.lg-switch-row span.lg-sw-label {
+  font-size: 13px;
+  color: rgba(238, 244, 255, 0.92);
+  font-weight: 500;
+}
+.lg-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.lg-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.lg-switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.lg-switch-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  border-radius: 999px;
+  background: #eef4ff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lg-switch input:checked + .lg-switch-slider {
+  background: linear-gradient(135deg, var(--lg-accent, #38bdf8), #6366f1);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.lg-switch input:checked + .lg-switch-slider::before {
+  transform: translateX(20px);
+}
+
+/* =====================================================================
+   VPS INFO CARD (Home) & FLOATING THEME SWITCHER — Liquid Glass Default
+   ===================================================================== */
+body.lg-is-home #app {
+  min-height: 0 !important;
+}
+body.lg-is-home #app footer {
+  display: none !important;
+}
+
+#lg-vps-host {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 14px auto 40px;
+  padding: 0 16px;
+}
+
+.lg-vps-hero {
+  display: none;
+}
+
+.lg-vps-outer {
+  border-radius: var(--lg-radius, 20px);
+}
+.lg-vps-inner {
+  background-color: rgba(8, 14, 30, var(--lg-card-alpha, 0.16));
+  background-image: var(--lg-specular-sheen);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--lg-radius, 20px);
+  box-shadow: var(--lg-specular-shadow);
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%);
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%);
+  padding: 18px;
+  color: #eef4ff;
+}
+.lg-vps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.lg-vps-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(214, 228, 255, 0.72);
+}
+.lg-vps-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lg-vps-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+}
+.lg-vps-hero-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.lg-vps-big {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+.lg-vps-big-sub {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(214, 228, 255, 0.68);
+  margin-top: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.lg-vps-badges-top, .lg-vps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lg-vps-tags {
+  margin-top: 12px;
+}
+.lg-vps-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.18);
+  border: 1px solid rgba(var(--lg-accent-rgb, 56, 189, 248), 0.42);
+  color: #e0f2fe;
+  letter-spacing: 0.04em;
+}
+.lg-vps-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 700px) {
+  .lg-vps-meters { grid-template-columns: 1fr; }
+}
+.lg-vps-meter-card {
+  background: rgba(5, 10, 22, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+.lg-vps-m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.lg-vps-m-label { font-size: 10.5px; letter-spacing: 0.07em; color: rgba(214, 228, 255, 0.72); font-weight: 700; }
+.lg-vps-m-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: #fff; }
+.lg-vps-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.lg-vps-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, var(--lg-accent, #38bdf8));
+  transition: width 0.5s ease;
+}
+.lg-vps-fill.warn { background: linear-gradient(90deg, #fbbf24, #f97316); }
+.lg-vps-fill.high { background: linear-gradient(90deg, #fb7185, #e11d48); }
+.lg-vps-m-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(214, 228, 255, 0.68); }
+
+.lg-vps-sec-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(214, 228, 255, 0.85);
+  margin-bottom: 6px;
+}
+.lg-vps-table {
+  display: flex;
+  flex-direction: column;
+}
+.lg-vps-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+.lg-vps-row:last-child { border-bottom: none; }
+.lg-vps-k { color: rgba(214, 228, 255, 0.64); font-weight: 600; flex-shrink: 0; font-size: 11px; letter-spacing: 0.05em; }
+.lg-vps-v { font-family: 'JetBrains Mono', monospace; color: #eef4ff; text-align: right; word-break: break-word; }
+
+.lg-vps-note {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.14);
+  border: 1px solid rgba(var(--lg-accent-rgb, 56, 189, 248), 0.34);
+  font-size: 12px;
+  color: #e0f2fe;
+}
+.lg-vps-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: rgba(214, 228, 255, 0.56);
+}
+.lg-vps-home-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: rgba(214, 228, 255, 0.55);
+}
+
+#lg-theme-switcher {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 18, 38, 0.62);
+  color: #eef4ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 0.15s ease;
+}
+#lg-theme-switcher:active { transform: scale(0.95); }
+#lg-theme-switcher.lg-sw-raised { bottom: 74px; }
+
+/* LG-PATCH-V7-START */
+/* 1. Fail-safe: VPS Spec Card hanya muncul di halaman Home (/) */
+body:not(.lg-is-home) #lg-vps-host {
+  display: none !important;
+}
+
+/* 2. Navbar seamless di mode Liquid Glass (tanpa sambungan belang) */
+html[data-lg-theme="liquid"] [data-lg-navbar="1"],
+html[data-lg-theme="liquid"] div:has(> div > #logo) {
+  background-color: rgba(8, 14, 30, calc(var(--lg-card-alpha, 0.16) + 0.10)) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+}
+html[data-lg-theme="liquid"] [data-lg-navbar-inner="1"],
+html[data-lg-theme="liquid"] [data-lg-right-nav="1"],
+html[data-lg-theme="liquid"] [class*="RightNavigation"],
+html[data-lg-theme="liquid"] [data-lg-logo-wrap="1"],
+html[data-lg-theme="liquid"] #logo {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 3. StatBlock & ChartBlock kaca bening di mode Liquid Glass */
+html[data-lg-theme="liquid"] [data-lg-stat-card="1"],
+html[data-lg-theme="liquid"] [data-lg-chart-card="1"] {
+  background-color: rgba(8, 14, 30, var(--lg-card-alpha, 0.16)) !important;
+  background-image: var(--lg-specular-sheen) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: var(--lg-radius, 20px) !important;
+  box-shadow: var(--lg-specular-shadow) !important;
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(195%) !important;
+}
+/* LG-PATCH-V7-END */
+
+/* LG-PATCH-V8-START */
+html[data-lg-theme="liquid"] [class*="FileObjectRow"]:not([data-lg-file-row="1"]) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-lg-theme="liquid"] [data-lg-file-row="1"] {
+  background-color: rgba(8, 14, 30, var(--lg-card-alpha, 0.16)) !important;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  margin-bottom: 5px !important;
+  backdrop-filter: blur(calc(var(--lg-blur, 14px) * 0.85)) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 14px) * 0.85)) saturate(185%) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease !important;
+}
+html[data-lg-theme="liquid"] [data-lg-file-row="1"]:hover {
+  background-color: rgba(16, 28, 58, calc(var(--lg-card-alpha, 0.16) + 0.14)) !important;
+  border-color: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.45) !important;
+}
+html[data-lg-theme="liquid"] [data-lg-file-row="1"] svg[data-icon="folder"] {
+  color: var(--lg-accent, #38bdf8) !important;
+}
+/* LG-PATCH-V8-END */
+
+/* LG-PATCH-V10-START */
+@keyframes lgLivePulseGlass {
+  0%   { transform: scale(1);   box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70%  { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { transform: scale(1);   box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+html[data-lg-theme="liquid"] .lg-vps-dot {
+  animation: lgLivePulseGlass 1.8s ease-out infinite !important;
+}
+.lg-vps-sec-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.18);
+  color: #e0f2fe;
+  border: 1px solid rgba(var(--lg-accent-rgb, 56, 189, 248), 0.42);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+/* LG-PATCH-V10-END */
+
+/* LG-PATCH-V11-START */
+/* Checkbox File Manager & Form (Liquid Glass) */
+html[data-lg-theme="liquid"] #app input[type="checkbox"]:not(.sr-only):not(.hidden):not([role="switch"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  min-height: 17px !important;
+  flex-shrink: 0 !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 12px 12px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html[data-lg-theme="liquid"] #app input[type="checkbox"]:not(.sr-only):not(.hidden):not([role="switch"]):checked {
+  background-color: #38bdf8 !important;
+  border-color: #7dd3fc !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b1120' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5L6.5 12L13 4.5'/%3E%3C/svg%3E") !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45) !important;
+}
+
+html[data-lg-theme="liquid"] #app input[type="checkbox"]:not(.sr-only):not(.hidden):not([role="switch"]):indeterminate {
+  background-color: #38bdf8 !important;
+  border-color: #7dd3fc !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b1120' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M3.5 8H12.5'/%3E%3C/svg%3E") !important;
+}
+
+html[data-lg-theme="liquid"] #app [class*="FileObjectRow"]:has(input[type="checkbox"]:checked),
+html[data-lg-theme="liquid"] #app [class*="file_row"]:has(input[type="checkbox"]:checked),
+html[data-lg-theme="liquid"] #app [class*="GreyRowBox"]:has(input[type="checkbox"]:checked),
+html[data-lg-theme="liquid"] #app .lg-file-row:has(input[type="checkbox"]:checked) {
+  background-color: rgba(56, 189, 248, 0.16) !important;
+  border-color: rgba(125, 211, 252, 0.55) !important;
+}
+/* LG-PATCH-V11-END */
+
+/* LG-PATCH-V12-START */
+/* Grid StatBlock simetris di mode Liquid Glass juga */
+html[data-lg-theme="liquid"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+  margin-bottom: 14px !important;
+}
+
+@media (min-width: 768px) {
+  html[data-lg-theme="liquid"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+html[data-lg-theme="liquid"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child {
+  grid-column: span 2 / span 2 !important;
+}
+
+html[data-lg-theme="liquid"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :not(:first-child) {
+  grid-column: span 1 / span 1 !important;
+}
+
+/* Rapikan kontras icon & angka di mode Liquid Glass */
+html[data-lg-theme="liquid"] #app [class*="stat_block"] [class*="icon"] {
+  background: rgba(var(--lg-accent-rgb, 56, 189, 248), 0.18) !important;
+  border: 1px solid rgba(var(--lg-accent-rgb, 56, 189, 248), 0.42) !important;
+  border-radius: 10px !important;
+}
+
+html[data-lg-theme="liquid"] #app [class*="stat_block"] [class*="icon"] svg {
+  color: #e0f2fe !important;
+  fill: currentColor !important;
+}
+
+html[data-lg-theme="liquid"] #app [class*="stat_block"] p + div {
+  font-variant-numeric: tabular-nums !important;
+  height: auto !important;
+}
+
+html[data-lg-theme="liquid"] #app [class*="chart_container"] > div:first-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 8px !important;
+}
+/* LG-PATCH-V12-END */

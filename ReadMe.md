@@ -46,7 +46,7 @@
 - **Tanpa Rebuild Frontend (`Zero Yarn Rebuild`)**: Seluruh tampilan, layout V2, drawer, dan interaksi berjalan sebagai layer CSS, JavaScript, partial Blade, dan controller Laravel terpisah tanpa kompilasi ulang Yarn/Webpack.
 - **Alur Terpadu dalam Satu Panel**: Pengguna dapat mendaftar mandiri, memperoleh server awal gratis (opsional), memesan server baru atau upgrade resource, mengirim bukti pembayaran, hingga berkomunikasi langsung dengan admin tanpa meninggalkan panel.
 - **Konfigurasi Penuh dari UI Admin**: Identitas brand, warna tema, izin ganti tema user, harga resource, limit order, gambar QRIS, nomor WhatsApp, dan template auto-reply dikelola langsung melalui antarmuka admin.
-- **Responsif Mobile & Desktop**: Dilengkapi navigasi drawer hamburger (`≡`), dock mengambang yang menyesuaikan peran akun, konversi tabel order menjadi kartu vertikal di layar HP, serta layout `box-sizing: border-box` tanpa geser ke samping.
+- **Responsif Mobile & Desktop**: Dilengkapi navigasi drawer hamburger (`≡`), dock mengambang yang menyesuaikan peran akun dan halaman aktif, konversi tabel order menjadi kartu vertikal di layar HP, grid Console desktop yang rapi, serta layout `box-sizing: border-box` tanpa geser ke samping.
 
 ---
 
@@ -77,11 +77,12 @@
 | Fitur | Detail |
 | :--- | :--- |
 | **Live VPS Spec Index (Home)** | Menampilkan jumlah hosted server, `CPU Usage`, `Load`, `Memory (RAM)`, `Storage (Disk)`, `Provider`, `CPU Model`, `Cores / Arch`, `RAM Tersedia`, `Swap Memory`, `Disk Free`, `OS`, `Kernel`, `Uptime Host`, `Network`, `Nodes / Users`, badge software (`PANEL`, `PHP`, `NGINX`, `DOCKER`), indikator **`LIVE`**, serta tombol lipat **`▸ DETAIL SPEK`** / **`▾ TUTUP DETAIL SPEK`**. |
-| **Auto-Hide di Halaman Server** | Kartu `#lg-vps-host` otomatis disembunyikan ketika pengguna membuka `/server/...` agar tampilan console dan file manager tetap fokus. |
-| **V2 Dashboard & Console Styling** | Layer `liquid-v2.css/js` dan `liquid-console.css/js` untuk merapikan topbar, sidebar, pencarian cepat (`Ctrl+K`), baris `ServerRow`, `StatBlock`, `ChartBlock`, dan File Manager. |
+| **Auto-Hide di Halaman Server** | Kartu `#lg-vps-host`, dock melayang `#hfzz-member-dock` (`STORE / UPGRADE` & `LIVE CHAT`), serta tombol tema melayang duplikat `#lg-theme-switcher` otomatis disembunyikan saat pengguna berada di `/server/...` maupun halaman Files (`html.lgv2-is-server` / `html.lgv2-is-files`) agar tidak menutup baris file paling bawah atau kartu statistik Console. |
+| **V2 Dashboard & Console Styling** | Layer `liquid-v2.css/js` dan `liquid-console.css/js` untuk merapikan topbar (termasuk switch **`ZINE \| LIQUID`** dan pencarian cepat **`Ctrl+K`**), sidebar, baris `ServerRow`, `StatBlock`, `ChartBlock`, serta File Manager. |
+| **Grid Statistik Console Desktop** | Pada layar desktop (`>= 1024px`), `.lgc-stat-grid` otomatis disusun **1 kolom vertikal** rapi di sisi kanan terminal sehingga kartu `ADDRESS`, `UPTIME`, `CPU`, `MEMORY`, `DISK`, dan `NETWORK` tidak penyok atau terpotong. |
 | **Motion Library Lokal** | Menyertakan aset lokal `GSAP`, `ScrollTrigger`, dan `Lenis` di `public/vendor/`. |
-| **Drawer & Member Dock** | Menu slide-out `hfzz-drawer.js` (`≡`) dengan akses cepat dan tombol **Logout** yang aman dari tumpukan dock. Dock mengambang `hfzz-links.js` (`STORE / UPGRADE` dan `LIVE CHAT` dengan badge merah jumlah pesan belum dibaca) otomatis menyesuaikan posisi (`bottom: 12px` untuk member dan `bottom: 62px` untuk admin agar tidak menimpa tombol tema). |
-| **Proteksi Wrapper Daftar Server** | Guard CSS `:has()` dan pengecekan `isSafeNav()` pada `liquid-v2.js` mencegah pembungkus `ServerRow` tertahan di `opacity: 0` atau tersembunyi sebagai `.lgv2-old-navbar` / `.lgv2-old-subnav`. |
+| **Drawer & Member Dock (Home)** | Menu slide-out `hfzz-drawer.js` (`≡`) memuat akses cepat dan tombol **Logout** yang aman dari tumpukan dock. Di halaman Home (`/`), dock mengambang `hfzz-links.js` (`STORE / UPGRADE` & `LIVE CHAT` dengan badge merah jumlah pesan belum dibaca) otomatis menyesuaikan posisi (`bottom: 12px` untuk member dan `bottom: 62px` untuk admin agar tidak menimpa tombol tema). |
+| **Proteksi Wrapper Daftar Server** | Guard CSS `:has()` dan pengecekan `isSafeNav()` pada `liquid-v2.js` mencegah pembungkus `ServerRow` tertahan di `opacity: 0` atau tersembunyi sebagai `.lgv2-old-navbar` / `.lgv2-old-subnav` saat halaman di-refresh. |
 
 ### 3. Store Custom: Server Baru dan Upgrade
 | Fitur | Detail |
@@ -164,7 +165,7 @@ Pterodactyl-StudioTheme/
     │   ├── theme-zine.css                    # Styling Zine / Manga Editorial
     │   ├── liquid-glass.css                  # Utilitas tampilan kaca tambahan
     │   ├── liquid-glass-admin.css            # Styling halaman /admin/liquid-glass
-    │   ├── liquid-v2.css & liquid-v2.js      # Layout dashboard V2 & navigasi
+    │   ├── liquid-v2.css & liquid-v2.js      # Layout dashboard V2, dock guard & grid Console desktop
     │   ├── liquid-console.css & .js          # Styling halaman console server
     │   ├── liquid-brand.js                   # Sinkronisasi brand & header
     │   ├── liquid-motion.js                  # Animasi reveal & scroll
@@ -207,7 +208,7 @@ sudo bash /tmp/pterodactyl-studio-theme/install.sh /var/www/pterodactyl
 *(Sesuaikan path `/var/www/pterodactyl` jika lokasi panel kamu berbeda.)*
 
 ### Migrasi Database (Bila Disertakan di Paket Rilis)
-Jika rilis yang kamu pasang menyertakan file migrasi untuk tabel Store, Order, Chat, dan Settings, jalankan migrasi setelah `install.sh` selesai:
+`install.sh` saat ini berfokus menyalin payload, menambal route dasar Theme Studio & pengecualian SPA, menyisipkan `@include('partials.liquid-head')`, serta mengatur permission. Jika paket rilis yang kamu pakai menyertakan file migrasi database untuk tabel Store, Order, Chat, dan Settings, jalankan secara manual setelah instalasi:
 
 ```bash
 cd /var/www/pterodactyl && sudo -u www-data php artisan migrate --force
@@ -226,20 +227,24 @@ sudo rm -rf /tmp/pterodactyl-studio-theme
 Tambahkan di dalam group middleware admin pada `/var/www/pterodactyl/routes/admin.php` jika belum didaftarkan otomatis oleh `install.sh`:
 
 ```php
-Route::get('/liquid-glass', [\Pterodactyl\Http\Controllers\Admin\LiquidGlassController::class, 'index'])->name('admin.liquid-glass');
-Route::post('/liquid-glass', [\Pterodactyl\Http\Controllers\Admin\LiquidGlassController::class, 'update'])->name('admin.liquid-glass.update');
-Route::post('/liquid-glass/reset', [\Pterodactyl\Http\Controllers\Admin\LiquidGlassController::class, 'reset'])->name('admin.liquid-glass.reset');
+Route::group(['prefix' => 'liquid-glass'], function () {
+    Route::get('/', [\Pterodactyl\Http\Controllers\Admin\LiquidGlassController::class, 'index'])->name('admin.liquid-glass');
+    Route::post('/', [\Pterodactyl\Http\Controllers\Admin\LiquidGlassController::class, 'update'])->name('admin.liquid-glass.update');
+    Route::post('/reset', [\Pterodactyl\Http\Controllers\Admin\LiquidGlassController::class, 'reset'])->name('admin.liquid-glass.reset');
+});
 ```
 
-### 2. Ringkasan Route Endpoint Tambahan
-Pastikan route berikut terpasang oleh `install.sh` / konfigurasi route modul Store dengan pembatasan akses yang sesuai:
+### 2. Route Endpoint Telemetri, Pengecualian SPA & Modul Store
+Pastikan endpoint berikut terdaftar (route `HfzzStoreController` perlu dipastikan manual jika belum disisipkan otomatis oleh `install.sh`):
 
 | Endpoint | Akses | Fungsi |
 | :--- | :--- | :--- |
-| `/liquid-api/vps-info` | Login wajib | JSON telemetri spesifikasi VPS (ditangani `Base\LiquidVpsController`) |
+| `/liquid-api/vps-info` | Login wajib | JSON telemetri spesifikasi VPS (`Base\LiquidVpsController::show`, route `base.liquid-vps`) |
+| Regex SPA `routes/base.php` | — | Kecualikan `register\|store\|support-chat` di `->where('react', ...)` agar tidak tertelan React router Pterodactyl |
 | `/hfzz-meta` | Publik | JSON status `is_admin`, `register_enabled`, `auto_server_enabled`, `free_ram_mb`, dan `unread_user_chat` (`HfzzStoreController::publicMeta`) |
 | `/register` | Publik | Halaman pendaftaran mandiri & auto-server gratis |
 | `/store` & `/store#chat` | Login wajib | Halaman Store (beli baru/upgrade), QRIS, batalkan order pending, dan Live Chat member |
+| `/support-chat` | Login wajib | Jalur cadangan/alias chat jika digunakan pada instalasimu (opsional; hapus dari regex SPA jika tidak dipakai) |
 | `/admin/hfzz-store` & `/admin/hfzz-store#inbox` | `root_admin` wajib | Daftar order masuk, aksi approve/reject/hapus, dan Live Chat Inbox admin |
 | `/admin/hfzz-store/orders/{id}/approve` | `root_admin` wajib | Menyetujui & mengeksekusi pembuatan/upgrade server |
 | `/admin/hfzz-store/orders/{id}/reject` | `root_admin` wajib | Menolak order dengan alasan dari dropdown/manual |
@@ -261,6 +266,7 @@ sudo chown -R www-data:www-data \
   /var/www/pterodactyl/public/vendor \
   /var/www/pterodactyl/resources/views/hfzz
 
+sudo chmod -R 775 /var/www/pterodactyl/public/liquid-assets
 sudo chmod 664 /var/www/pterodactyl/public/liquid-theme.json
 
 cd /var/www/pterodactyl \
@@ -276,8 +282,8 @@ cd /var/www/pterodactyl \
 ### A. Untuk Pengunjung & Member
 1. **Daftar Akun Gratis (`/register`)**: Klik tombol **`+ Daftar Akun Gratis`** di bawah form login `/auth/login`. Jika auto-server aktif dan kapasitas node mencukupi, server awal otomatis dibuatkan.
 2. **Dashboard & Detail VPS (`/`)**: Daftar server tampil di atas dan kartu **VPS Spec Index** berada tepat di bawahnya. Klik **`▸ DETAIL SPEK`** untuk membuka rincian lengkap host atau **`▾ TUTUP DETAIL SPEK`** untuk melipatnya.
-3. **Pencarian Cepat & Navigasi**: Tekan **`Ctrl+K`** (desktop) atau ikon pencarian di topbar untuk mencari cepat. Di layar HP, buka menu garis tiga (**`≡`**) untuk berpindah halaman atau klik **Logout / Keluar Akun**.
-4. **Berpindah Tema**: Klik tombol **`記 ZINE`** / **`✦ LIQUID`** di pojok kanan bawah (tersedia jika admin mengaktifkan opsi *Izinkan user ganti tema sendiri*).
+3. **Pencarian Cepat & Navigasi**: Tekan **`Ctrl+K`** (desktop) atau ikon pencarian di topbar untuk mencari cepat. Di layar HP, buka menu garis tiga (**`≡`**) untuk berpindah halaman (termasuk Store & Live Chat saat sedang berada di dalam `/server/...`) atau klik **Logout / Keluar Akun**.
+4. **Berpindah Tema**: Di halaman Home (`/`), klik tombol **`記 ZINE`** / **`✦ LIQUID`** di pojok kanan bawah (tersedia bila admin mengaktifkan opsi *Izinkan user ganti tema sendiri*). Saat berada di dalam **`/server/...`** atau halaman **Files**, dock dan tombol melayang kanan bawah disembunyikan otomatis — gunakan switch **`ZINE | LIQUID`** di topbar kanan atas untuk berganti tema.
 5. **Order Server Baru atau Upgrade (`/store`)**:
    - Pilih tab **`+ BELI SERVER BARU`** (isi nama server & pilih Template/Egg) atau **`UPGRADE SERVER LAMA`**.
    - Atur **RAM**, **Disk**, dan **CPU** memakai tombol `-` / `+` atau tombol preset cepat.
@@ -287,7 +293,7 @@ cd /var/www/pterodactyl \
 7. **Pembayaran QRIS & Upload Bukti Transfer (`/store#chat`)**:
    - Scan gambar **QRIS** di halaman `/store` atau tekan tombol **`Lihat QRIS`** di dalam Live Chat.
    - Ikuti instruksi balasan otomatis yang masuk dari admin, lalu unggah foto bukti transfer langsung di Live Chat (atau klik **`WhatsApp Admin`** bila perlu konfirmasi tambahan).
-   - Balasan admin yang belum dibaca ditandai dengan **badge angka merah** di tombol **`LIVE CHAT`** pada dock kanan bawah.
+   - Balasan admin yang belum dibaca ditandai dengan **badge angka merah** di tombol **`LIVE CHAT`** pada dock kanan bawah di halaman Home.
 
 ### B. Untuk Admin
 1. **Theme Studio (`/admin/liquid-glass`)**:
@@ -335,7 +341,7 @@ cd /var/www/pterodactyl \
 ## Kustomisasi Lanjutan dan Tuning
 
 - **Ubah interval polling telemetri VPS**: Di `public/liquid-vps.js`, ubah nilai `5000` (5 detik) menjadi misalnya `10000` (10 detik) untuk mengurangi beban VPS kecil.
-- **Ubah interval polling badge chat / metadata**: Di `public/hfzz-links.js`, ubah nilai `15000` (15 detik) menjadi misalnya `30000` (30 detik) jika trafic panel tinggi.
+- **Ubah interval polling badge chat / metadata**: Di `public/hfzz-links.js`, ubah nilai `15000` (15 detik) menjadi misalnya `30000` (30 detik) jika trafik panel tinggi.
 - **Naikkan versi cache (`?v=`) setelah mengedit aset**: Perbarui parameter `?v=` pada tag `<link>` / `<script>` di `resources/views/partials/liquid-head.blade.php` lalu jalankan `php artisan view:clear && php artisan view:cache`.
 - **Cek sintaks JavaScript setelah edit**:
   ```bash
@@ -388,12 +394,14 @@ Hasil yang diharapkan:
 
 | Masalah | Kemungkinan Penyebab | Solusi |
 | :--- | :--- | :--- |
-| **Perubahan CSS/JS tidak muncul** | Cache browser atau query `?v=` lama | Lakukan *hard refresh* / tab *incognito*, naikkan `?v=` di `liquid-head.blade.php`, dan jalankan `php artisan view:clear`. |
+| **Perubahan CSS/JS tidak muncul** | Cache browser atau query `?v=` lama | Lakukan *hard refresh* (`Ctrl+Shift+R`) / tab *incognito*, naikkan `?v=` di `liquid-head.blade.php`, dan jalankan `php artisan view:clear`. |
+| **Dock / `+ LIQUID` menutupi halaman Files atau Console** | Browser masih memakai cache `liquid-v2.css` lama | Pastikan blok `HFZZ-DOCK-FIX` ada di `public/liquid-v2.css`, naikkan versi `?v=` di `liquid-head.blade.php`, bersihkan cache view, lalu *hard refresh*. |
+| **Kartu statistik Console desktop penyok / terpotong** | Aturan 4 kolom pada `.lgc-stat-grid` menimpa kolom kanan sempit di layar desktop | Pastikan media query `@media (min-width: 1024px)` (`HFZZ-WIN-CONSOLE-FIX`) di `public/liquid-v2.css` menetapkan `.lgc-stat-grid` menjadi `minmax(0, 1fr)` (1 kolom vertikal). |
 | **Tombol tema masih muncul di akun member** | Cache `hfzz-links.js` lama atau `/hfzz-meta` belum mengirim `is_admin` | Cek output `/hfzz-meta` (`"is_admin":false`), pastikan `allow_user_switch` sesuai, dan perbarui cache browser. |
-| **Dock `STORE / UPGRADE` & `LIVE CHAT` hilang** | Error sintaks JS pada `hfzz-links.js` | Jalankan `node --check /var/www/pterodactyl/public/hfzz-links.js` dan perbaiki baris error. |
+| **Dock `STORE / UPGRADE` & `LIVE CHAT` hilang di Home** | Error sintaks JS pada `hfzz-links.js` | Jalankan `node --check /var/www/pterodactyl/public/hfzz-links.js` dan perbaiki baris error. |
 | **Kartu VPS terlalu jauh di bawah list server** | `min-height: 100vh` di `liquid-v2.css` menimpa Home | Pastikan override `html.lgv2-is-app body.lg-is-home #app { min-height: 0 !important; }` aktif dan `#lg-vps-host` memiliki `padding-bottom` cukup. |
 | **Daftar server hilang saat refresh** | Animasi `opacity: 0` di `liquid-motion.js` atau pembungkus terkena `.lgv2-old-navbar` / `.lgv2-old-subnav` | Pastikan `revealFrom`/`fromVars`/`fromV` tidak tertahan di `opacity: 0`, pengecekan `isSafeNav()` berlaku sebelum naik ke `parentElement`, dan guard CSS `:has()` terpasang. |
-| **Gagal simpan di `/admin/liquid-glass`** | Permission `liquid-theme.json` atau `liquid-assets/` salah | Set owner `www-data:www-data` dan mode `664` pada `public/liquid-theme.json`. |
+| **Gagal simpan di `/admin/liquid-glass`** | Permission `liquid-theme.json` atau `liquid-assets/` salah | Set owner `www-data:www-data`, mode `664` pada `public/liquid-theme.json`, dan mode `775` pada `public/liquid-assets/`. |
 | **Layout offset di layar HP** | Lebar elemen melebihi viewport / `box-sizing` | Pastikan `hfzz-store.css` terbaru (`box-sizing: border-box` & `overflow-x: hidden`) aktif. |
 | **Kartu VPS muncul di `/server/...`** | `liquid-vps.js` lama ter-cache atau diblokir CSP | Pastikan versi terbaru `liquid-vps.js` merespons `200 OK` dan cek kebijakan *Content-Security-Policy* Nginx. |
 | **Error `500` pada Store / Chat / VPS API** | Route belum terdaftar, tabel DB belum ada, atau error controller | Cek `php artisan route:list`, pastikan migrasi sudah dijalankan, lalu periksa baris terbaru di `storage/logs/laravel-*.log`. |
@@ -409,6 +417,8 @@ Hasil yang diharapkan:
 - Menambahkan **Panel Admin Store & Settings** (`/admin/hfzz-store`, `/admin/hfzz-store/settings`), dropdown alasan penolakan, dan template balasan cepat.
 - Menambahkan **Dashboard V2**, styling **Console**, drawer navigasi (`≡`), member dock dengan badge belum dibaca, dan penguncian tombol tema berbasis peran (`is_admin`).
 - Memperluas **Theme Studio (`/admin/liquid-glass`)** dengan preset Liquid Glass, pengaturan wallpaper, kustomisasi *Login Typewriter*, dan tampilan admin panel.
+- Menyembunyikan `#hfzz-member-dock` dan tombol melayang duplikat `#lg-theme-switcher` di halaman `/server/...` dan Files agar tidak menutupi tombol aksi file atau kartu Console.
+- Memperbaiki tata letak grid statistik kanan halaman **Console desktop** (`>= 1024px`) dengan mengubah `.lgc-stat-grid` menjadi 1 kolom vertikal agar teks kartu tidak penyok atau terpotong.
 - Perbaikan responsif mobile, posisi kartu VPS tepat di bawah daftar server, dan pencegahan bug daftar server tersembunyi saat refresh.
 
 ### v1.0 — Theme Studio Initial Release

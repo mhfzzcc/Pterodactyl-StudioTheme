@@ -1,0 +1,422 @@
+/* =========================================================
+   HFZZ Theme Studio — Console Redesign V13 (Hash-Proof)
+   Target: .lgc-* tagged by liquid-console.js
+   ========================================================= */
+
+/* ---------- ZINE / MANGA MODE ---------- */
+html[data-lg-theme="zine"] #app .lgc-server-title {
+  font-family: var(--z-display, 'Unbounded', sans-serif) !important;
+  font-weight: 800 !important;
+  font-size: clamp(22px, 2.8vw, 30px) !important;
+  letter-spacing: -0.025em !important;
+  color: #111111 !important;
+  text-shadow: 2.5px 2.5px 0 #ffd000 !important;
+  line-height: 1.15 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-power-group button {
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+}
+html[data-lg-theme="zine"] #app .lgc-power-group button:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 #111111 !important;
+}
+
+/* Terminal + Command Bar menyatu dalam 1 frame Zine */
+html[data-lg-theme="zine"] #app .lgc-console-shell {
+  display: flex !important;
+  flex-direction: column !important;
+  border: 2.5px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 #111111 !important;
+  background: #0d0f14 !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-console-shell::before {
+  content: "▪ ▪ ▪   CONSOLE OUTPUT  //  LIVE STREAM";
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: #ffd000 !important;
+  color: #111111 !important;
+  border-bottom: 2px solid #111111 !important;
+  padding: 6px 12px !important;
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.2 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-console-shell .lgc-terminal-wrap,
+html[data-lg-theme="zine"] #app .lgc-console-shell > div:not(.lgc-cmd-wrap):not(:has(.lgc-cmd-input)) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  background: #0d0f14 !important;
+}
+
+html[data-lg-theme="zine"] #app .xterm-viewport::-webkit-scrollbar {
+  width: 8px !important;
+}
+html[data-lg-theme="zine"] #app .xterm-viewport::-webkit-scrollbar-track {
+  background: #0d0f14 !important;
+}
+html[data-lg-theme="zine"] #app .xterm-viewport::-webkit-scrollbar-thumb {
+  background: #ffd000 !important;
+  border: 1.5px solid #111111 !important;
+}
+
+/* Command bar rapat + badge >> kuning */
+html[data-lg-theme="zine"] #app .lgc-cmd-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  border-top: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-cmd-icon {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 40px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffd000 !important;
+  border-right: 2px solid #111111 !important;
+  color: #111111 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-cmd-icon svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-cmd-input {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 11px 14px 11px 52px !important;
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  transition: background-color 0.12s ease !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-cmd-input::placeholder {
+  color: #71717a !important;
+  font-weight: 400 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-cmd-input:focus {
+  background: #fffbeb !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Bento Grid StatBlock: 4x2 (desktop/tablet >=640px), 2x4 (HP <640px) */
+html[data-lg-theme="zine"] #app .lgc-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 16px 0 !important;
+}
+
+@media (min-width: 640px) {
+  html[data-lg-theme="zine"] #app .lgc-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-grid > .lgc-grid-item {
+  grid-column: span 1 / span 1 !important;
+  min-width: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-grid > .lgc-grid-item.lgc-key-address {
+  grid-column: span 2 / span 2 !important;
+}
+
+/* Kartu StatBlock Zine */
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-stat-card {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  height: 100% !important;
+  min-height: 68px !important;
+  padding: 12px 14px 12px 18px !important;
+  background: #ffffff !important;
+  border: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #111111 !important;
+  overflow: hidden !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-stat-card:hover {
+  transform: translate(-1.5px, -1.5px) !important;
+  box-shadow: 5.5px 5.5px 0 #111111 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-stat-card:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 #111111 !important;
+}
+
+/* Hero Card: Address */
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address {
+  background: #fffbeb !important;
+}
+
+/* Accent Bar Kiri per Metrik */
+html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-bar {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 6px !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  background: #ffd000 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address .lgc-stat-bar { background: #111111 !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-uptime .lgc-stat-bar  { background: #16a34a !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-cpu .lgc-stat-bar     { background: #ffd000 !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-memory .lgc-stat-bar  { background: #0284c7 !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-disk .lgc-stat-bar    { background: #7c3aed !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-net-in .lgc-stat-bar  { background: #0d9488 !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-net-out .lgc-stat-bar { background: #ea580c !important; }
+
+/* Kotak Ikon Tajam & Kontras Tinggi (ganti lingkaran abu-abu gelap) */
+html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-icon {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  max-width: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 #111111 !important;
+  background: #ffd000 !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address .lgc-stat-icon {
+  background: #111111 !important;
+  box-shadow: 2.5px 2.5px 0 #ffd000 !important;
+}
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-uptime .lgc-stat-icon  { background: #86efac !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-cpu .lgc-stat-icon     { background: #ffd000 !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-memory .lgc-stat-icon  { background: #7dd3fc !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-disk .lgc-stat-icon    { background: #c4b5fd !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-net-in .lgc-stat-icon  { background: #5eead4 !important; }
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-net-out .lgc-stat-icon { background: #fdba74 !important; }
+
+html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-icon svg,
+html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-icon svg path {
+  color: #111111 !important;
+  fill: #111111 !important;
+  opacity: 1 !important;
+  font-size: 16px !important;
+}
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address .lgc-stat-icon svg,
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address .lgc-stat-icon svg path {
+  color: #ffd000 !important;
+  fill: #ffd000 !important;
+}
+
+/* Text wrapper & typography */
+html[data-lg-theme="zine"] #app .lgc-stat-card > div:not(.lgc-stat-icon):not(.lgc-stat-bar) {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-label {
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #52525b !important;
+  margin: 0 0 2px 0 !important;
+  line-height: 1.15 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-value {
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #111111 !important;
+  height: auto !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  word-break: break-word !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address .lgc-stat-value {
+  font-size: 16px !important;
+  letter-spacing: 0.01em !important;
+}
+
+@media (max-width: 639px) {
+  html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-stat-card {
+    padding: 10px 10px 10px 14px !important;
+    gap: 9px !important;
+    min-height: 60px !important;
+  }
+  html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+  html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-label { font-size: 9px !important; }
+  html[data-lg-theme="zine"] #app .lgc-stat-card .lgc-stat-value { font-size: 12px !important; }
+  html[data-lg-theme="zine"] #app .lgc-stat-card.lgc-key-address .lgc-stat-value { font-size: 14px !important; }
+}
+
+/* 3 Grafik (CPU LOAD, MEMORY, NETWORK) */
+html[data-lg-theme="zine"] #app .lgc-chart-grid {
+  gap: 14px !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-chart-card.lgc-chart-card {
+  border: 2.5px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 #111111 !important;
+  background: #ffffff !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-chart-card .lgc-chart-head {
+  background: #fffbeb !important;
+  border-bottom: 2px solid #111111 !important;
+  padding: 9px 14px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-chart-card .lgc-chart-title {
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #111111 !important;
+  background: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app .lgc-chart-card .lgc-chart-body {
+  padding: 10px 8px 6px !important;
+  background: #ffffff !important;
+}
+
+/* ---------- LIQUID GLASS MODE ---------- */
+html[data-lg-theme="liquid"] #app .lgc-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 16px 0 !important;
+}
+@media (min-width: 640px) {
+  html[data-lg-theme="liquid"] #app .lgc-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+html[data-lg-theme="liquid"] #app .lgc-stat-grid > .lgc-grid-item {
+  grid-column: span 1 / span 1 !important;
+  min-width: 0 !important;
+}
+html[data-lg-theme="liquid"] #app .lgc-stat-grid > .lgc-grid-item.lgc-key-address {
+  grid-column: span 2 / span 2 !important;
+}
+
+html[data-lg-theme="liquid"] #app .lgc-stat-card.lgc-stat-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  height: 100% !important;
+  padding: 12px 14px !important;
+}
+
+html[data-lg-theme="liquid"] #app .lgc-stat-card .lgc-stat-icon {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  background: rgba(56, 189, 248, 0.2) !important;
+  border: 1px solid rgba(125, 211, 252, 0.45) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[data-lg-theme="liquid"] #app .lgc-stat-card.lgc-key-uptime .lgc-stat-icon {
+  background: rgba(52, 211, 153, 0.2) !important;
+  border-color: rgba(110, 231, 183, 0.45) !important;
+}
+html[data-lg-theme="liquid"] #app .lgc-stat-card.lgc-key-disk .lgc-stat-icon {
+  background: rgba(167, 139, 250, 0.2) !important;
+  border-color: rgba(196, 181, 253, 0.45) !important;
+}
+html[data-lg-theme="liquid"] #app .lgc-stat-card.lgc-key-net-out .lgc-stat-icon {
+  background: rgba(251, 146, 60, 0.2) !important;
+  border-color: rgba(253, 186, 116, 0.45) !important;
+}
+html[data-lg-theme="liquid"] #app .lgc-stat-card .lgc-stat-icon svg,
+html[data-lg-theme="liquid"] #app .lgc-stat-card .lgc-stat-icon svg path {
+  color: #f0f9ff !important;
+  fill: #f0f9ff !important;
+}
+
+html[data-lg-theme="liquid"] #app .lgc-stat-card .lgc-stat-value {
+  font-variant-numeric: tabular-nums !important;
+  height: auto !important;
+}
+
+html[data-lg-theme="liquid"] #app .lgc-chart-card .lgc-chart-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 10px 14px !important;
+}

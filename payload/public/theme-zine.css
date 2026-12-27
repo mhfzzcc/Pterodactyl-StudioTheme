@@ -1,0 +1,1244 @@
+/* =====================================================================
+   ZINE / MANGA EDITORIAL THEME — scoped strictly to data-lg-theme="zine"
+   ===================================================================== */
+html[data-lg-theme="zine"] {
+  color-scheme: light;
+  --z-paper: #fbfbf7;
+  --z-ink: #111111;
+  --z-muted: #52524a;
+  --z-line: #deded5;
+  --z-dot: #d6d6cd;
+  --z-yellow: var(--lg-zine-accent, #ffd000);
+  --z-yellow-soft: #fff6c2;
+  --z-green: #4ade80;
+  --z-red: #fb7185;
+  --z-display: 'Unbounded', 'Plus Jakarta Sans', sans-serif;
+  --z-mono: 'Space Mono', 'JetBrains Mono', monospace;
+  --z-body: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', sans-serif;
+}
+
+html[data-lg-theme="zine"],
+html[data-lg-theme="zine"] body {
+  background-color: var(--z-paper) !important;
+  background-image: radial-gradient(var(--z-dot) 1px, transparent 1px) !important;
+  background-size: 14px 14px !important;
+  color: var(--z-ink) !important;
+  font-family: var(--z-body) !important;
+}
+
+/* Matikan orb & wallpaper Liquid Glass */
+html[data-lg-theme="zine"] .liquid-ambient,
+html[data-lg-theme="zine"] .liquid-ambient::before,
+html[data-lg-theme="zine"] .liquid-ambient::after {
+  display: none !important;
+}
+
+/* Scroll Progress Bar */
+html[data-lg-theme="zine"] #lg-scroll-progress {
+  height: 4px !important;
+  background: var(--z-yellow) !important;
+  border-bottom: 1.5px solid var(--z-ink) !important;
+  box-shadow: none !important;
+}
+
+/* Navbar */
+html[data-lg-theme="zine"] [class*="NavigationBar"],
+html[data-lg-theme="zine"] .main-header .logo,
+html[data-lg-theme="zine"] .main-header .navbar {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-bottom: 2px solid var(--z-ink) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [class*="NavigationBar"] a.font-header,
+html[data-lg-theme="zine"] .main-header .logo {
+  font-family: var(--z-display) !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  color: var(--z-ink) !important;
+  text-shadow: 2px 2px 0 var(--z-yellow) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+html[data-lg-theme="zine"] [class*="NavigationBar"] a.font-header::before,
+html[data-lg-theme="zine"] .main-header .logo::before {
+  content: attr(data-lg-kanji) !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  background: var(--z-yellow) !important;
+  background-image: none !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+  font-family: 'Noto Sans JP', var(--z-mono) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+}
+html[data-lg-theme="zine"] [class*="RightNavigation"] > a,
+html[data-lg-theme="zine"] [class*="RightNavigation"] > button,
+html[data-lg-theme="zine"] .main-header .navbar .sidebar-toggle,
+html[data-lg-theme="zine"] .main-header .navbar .nav > li > a {
+  color: var(--z-ink) !important;
+  border-radius: 0 !important;
+  border: 1.5px solid transparent !important;
+}
+html[data-lg-theme="zine"] [class*="RightNavigation"] > a:hover,
+html[data-lg-theme="zine"] [class*="RightNavigation"] > button:hover,
+html[data-lg-theme="zine"] [class*="RightNavigation"] > a.active,
+html[data-lg-theme="zine"] .main-header .navbar .sidebar-toggle:hover,
+html[data-lg-theme="zine"] .main-header .navbar .nav > li > a:hover {
+  background: var(--z-yellow) !important;
+  color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+}
+
+/* SubNavigation */
+html[data-lg-theme="zine"] [class*="SubNavigation"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-bottom: 2px solid var(--z-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] [class*="SubNavigation"] a,
+html[data-lg-theme="zine"] [class*="SubNavigation"] button {
+  font-family: var(--z-mono) !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--z-muted) !important;
+  border-radius: 0 !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-lg-theme="zine"] [class*="SubNavigation"] a:hover,
+html[data-lg-theme="zine"] [class*="SubNavigation"] button:hover {
+  background: var(--z-yellow-soft) !important;
+  color: var(--z-ink) !important;
+  border-color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [class*="SubNavigation"] a.active,
+html[data-lg-theme="zine"] [class*="SubNavigation"] a[aria-current="page"] {
+  background: var(--z-yellow) !important;
+  color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+}
+
+/* Kartu & Box Manga */
+html[data-lg-theme="zine"] [class*="ServerRow"],
+html[data-lg-theme="zine"] [class*="GreyRowBox"],
+html[data-lg-theme="zine"] [class*="ContentBox"],
+html[data-lg-theme="zine"] [class*="TitledGreyBox"],
+html[data-lg-theme="zine"] [class*="StatBlock"],
+html[data-lg-theme="zine"] [class*="LoginFormContainer"] .bg-white,
+html[data-lg-theme="zine"] form.bg-white,
+html[data-lg-theme="zine"] .box,
+html[data-lg-theme="zine"] .nav-tabs-custom {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: var(--z-ink) !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-lg-theme="zine"] [class*="ServerRow"] {
+  position: relative !important;
+  border-left: 6px solid var(--z-yellow) !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"]::before {
+  content: attr(data-lg-ch);
+  position: absolute;
+  top: -11px;
+  left: 10px;
+  background: var(--z-ink);
+  color: #ffffff;
+  font-family: var(--z-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  line-height: 1.2;
+  z-index: 4;
+  display: inline-block;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"]:not([data-lg-ch])::before {
+  display: none;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"]:hover {
+  border-color: var(--z-ink) !important;
+  box-shadow: 6px 6px 0 var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] .bg-green-500,
+html[data-lg-theme="zine"] [class*="ServerRow"] .bg-emerald-500 {
+  background: var(--z-green) !important;
+  box-shadow: none !important;
+  border-left: 2px solid var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] .bg-yellow-500,
+html[data-lg-theme="zine"] [class*="ServerRow"] .bg-amber-500 {
+  background: var(--z-yellow) !important;
+  box-shadow: none !important;
+  border-left: 2px solid var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] .bg-red-500 {
+  background: var(--z-red) !important;
+  box-shadow: none !important;
+  border-left: 2px solid var(--z-ink) !important;
+}
+
+/* Header di dalam TitledGreyBox & Box Admin */
+html[data-lg-theme="zine"] [class*="TitledGreyBox"][class*="TitledGreyBox"] > div:first-child,
+html[data-lg-theme="zine"] .box-header,
+html[data-lg-theme="zine"] .box-footer {
+  background: var(--z-paper) !important;
+  background-image: none !important;
+  border-color: var(--z-ink) !important;
+  border-radius: 0 !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] .box-header .box-title,
+html[data-lg-theme="zine"] .content-header > h1 {
+  font-family: var(--z-display) !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  color: var(--z-ink) !important;
+  text-shadow: 2px 2px 0 var(--z-yellow) !important;
+}
+html[data-lg-theme="zine"] .content-header > h1 > small {
+  font-family: var(--z-mono) !important;
+  font-style: normal !important;
+  text-shadow: none !important;
+  color: var(--z-muted) !important;
+}
+html[data-lg-theme="zine"] .content-header > .breadcrumb {
+  background: #fff !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  font-family: var(--z-mono) !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+}
+html[data-lg-theme="zine"] .content-header > .breadcrumb > li,
+html[data-lg-theme="zine"] .content-header > .breadcrumb > li > a,
+html[data-lg-theme="zine"] .content-header > .breadcrumb > .active {
+  color: var(--z-ink) !important;
+}
+
+/* Reset Nested Russian-doll Box */
+html[data-lg-theme="zine"] [class*="ServerRow"] [class*="ServerRow"]:not([class*="StatusIndicator"]):not(.status-bar),
+html[data-lg-theme="zine"] [class*="GreyRowBox"] [class*="GreyRowBox"],
+html[data-lg-theme="zine"] [class*="ContentBox"] [class*="ContentBox"],
+html[data-lg-theme="zine"] [class*="TitledGreyBox"] [class*="TitledGreyBox"],
+html[data-lg-theme="zine"] [class*="StatBlock"] [class*="StatBlock"],
+html[data-lg-theme="zine"] [class*="FileObjectRow"] [class*="FileObjectRow"],
+html[data-lg-theme="zine"] [class*="NavigationBar"] [class*="NavigationBar"],
+html[data-lg-theme="zine"] [class*="SubNavigation"] [class*="SubNavigation"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  margin-bottom: 0 !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] [class*="ServerRow"]::before {
+  display: none !important;
+}
+
+/* File Manager Rows */
+html[data-lg-theme="zine"] [class*="FileObjectRow"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] [class*="FileObjectRow"]:hover {
+  background: var(--z-yellow-soft) !important;
+}
+html[data-lg-theme="zine"] [class*="FileObjectRow"] svg[data-icon="folder"] {
+  color: #ca8a04 !important;
+  filter: none !important;
+}
+html[data-lg-theme="zine"] [class*="FileObjectRow"] svg[data-icon*="file"] {
+  color: var(--z-ink) !important;
+}
+
+/* Pastikan seluruh teks Pterodactyl terbaca hitam pekat di atas kertas putih */
+html[data-lg-theme="zine"] #app .text-white,
+html[data-lg-theme="zine"] #app .text-neutral-100,
+html[data-lg-theme="zine"] #app .text-neutral-200,
+html[data-lg-theme="zine"] #app .text-gray-100,
+html[data-lg-theme="zine"] #app .text-gray-200,
+html[data-lg-theme="zine"] #app p,
+html[data-lg-theme="zine"] #app label,
+html[data-lg-theme="zine"] #app h1,
+html[data-lg-theme="zine"] #app h2,
+html[data-lg-theme="zine"] #app h3,
+html[data-lg-theme="zine"] #app a,
+html[data-lg-theme="zine"] .box-body,
+html[data-lg-theme="zine"] .table > thead > tr > th,
+html[data-lg-theme="zine"] .table > tbody > tr > td,
+html[data-lg-theme="zine"] .modal-content {
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] #app .text-neutral-300,
+html[data-lg-theme="zine"] #app .text-neutral-400,
+html[data-lg-theme="zine"] #app .text-gray-300,
+html[data-lg-theme="zine"] #app .text-gray-400,
+html[data-lg-theme="zine"] #app .text-neutral-500 {
+  color: var(--z-muted) !important;
+}
+html[data-lg-theme="zine"] #app .xterm,
+html[data-lg-theme="zine"] #app .xterm * {
+  color: inherit !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] .icon {
+  background: var(--z-yellow) !important;
+  color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] svg {
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"] p:first-of-type {
+  font-family: var(--z-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+html[data-lg-theme="zine"] footer,
+html[data-lg-theme="zine"] footer p,
+html[data-lg-theme="zine"] .main-footer,
+html[data-lg-theme="zine"] .main-footer a {
+  background: transparent !important;
+  color: var(--z-muted) !important;
+  font-family: var(--z-mono) !important;
+}
+html[data-lg-theme="zine"] .main-footer {
+  background: #ffffff !important;
+  border-top: 2px solid var(--z-ink) !important;
+}
+
+/* Console / Terminal tetap gelap kontras dalam frame manga */
+html[data-lg-theme="zine"] [data-lg-term="1"] {
+  background: #0d1117 !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+  backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] .xterm-viewport {
+  background-color: #0d1117 !important;
+}
+
+/* Sidebar Admin */
+html[data-lg-theme="zine"] .main-sidebar,
+html[data-lg-theme="zine"] .left-side {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-right: 2px solid var(--z-ink) !important;
+  backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] .sidebar-menu > li.header {
+  color: var(--z-muted) !important;
+  font-family: var(--z-mono) !important;
+}
+html[data-lg-theme="zine"] .sidebar-menu > li > a {
+  color: var(--z-ink) !important;
+  border-radius: 0 !important;
+  font-family: var(--z-mono) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  border: 1.5px solid transparent !important;
+}
+html[data-lg-theme="zine"] .sidebar-menu > li:hover > a {
+  background: var(--z-yellow-soft) !important;
+  border-color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] .sidebar-menu > li.active > a {
+  background: var(--z-yellow) !important;
+  color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+}
+
+/* Inputs, Selects & Modal */
+html[data-lg-theme="zine"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not(.xterm-helper-textarea),
+html[data-lg-theme="zine"] select,
+html[data-lg-theme="zine"] textarea:not(.xterm-helper-textarea),
+html[data-lg-theme="zine"] .form-control,
+html[data-lg-theme="zine"] .select2-container--default .select2-selection--single,
+html[data-lg-theme="zine"] .select2-container--default .select2-selection--multiple {
+  background: #ffffff !important;
+  color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  font-family: var(--z-mono) !important;
+  box-shadow: none !important;
+}
+html[data-lg-theme="zine"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not(.xterm-helper-textarea):focus,
+html[data-lg-theme="zine"] select:focus,
+html[data-lg-theme="zine"] textarea:not(.xterm-helper-textarea):focus,
+html[data-lg-theme="zine"] .form-control:focus {
+  border-color: var(--z-ink) !important;
+  box-shadow: 3px 3px 0 var(--z-yellow) !important;
+}
+html[data-lg-theme="zine"] select option {
+  background: #ffffff !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] .select2-dropdown {
+  background: #ffffff !important;
+  border: 2px solid var(--z-ink) !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [role="dialog"] > div,
+html[data-lg-theme="zine"] [role="dialog"] [class*="panel"],
+html[data-lg-theme="zine"] .modal-content {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 var(--z-ink) !important;
+  backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] .callout,
+html[data-lg-theme="zine"] .alert {
+  background: var(--z-yellow-soft) !important;
+  color: var(--z-ink) !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] code,
+html[data-lg-theme="zine"] pre {
+  background: #f2f2ea !important;
+  color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  font-family: var(--z-mono) !important;
+}
+
+/* Tombol Brutalist Sharp Shadow */
+html[data-lg-theme="zine"] button[data-lg-btn],
+html[data-lg-theme="zine"] a[data-lg-btn],
+html[data-lg-theme="zine"] .btn {
+  border-radius: 0 !important;
+  border: 2px solid var(--z-ink) !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+  font-family: var(--z-mono) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--z-ink) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+html[data-lg-theme="zine"] button[data-lg-btn]:hover:not(:disabled),
+html[data-lg-theme="zine"] .btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+  filter: none !important;
+}
+html[data-lg-theme="zine"] button[data-lg-btn]:active:not(:disabled),
+html[data-lg-theme="zine"] .btn:active:not(:disabled) {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] button[data-lg-btn="primary"],
+html[data-lg-theme="zine"] a[data-lg-btn="primary"],
+html[data-lg-theme="zine"] .btn-primary,
+html[data-lg-theme="zine"] .btn-warning,
+html[data-lg-theme="zine"] button[data-lg-btn="amber"],
+html[data-lg-theme="zine"] button.bg-primary-600,
+html[data-lg-theme="zine"] button.bg-blue-600 {
+  background: var(--z-yellow) !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] button[data-lg-btn="emerald"],
+html[data-lg-theme="zine"] .btn-success {
+  background: var(--z-green) !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] button[data-lg-btn="danger"],
+html[data-lg-theme="zine"] .btn-danger {
+  background: var(--z-red) !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] button[data-lg-btn="ghost"],
+html[data-lg-theme="zine"] .btn-default,
+html[data-lg-theme="zine"] .btn-info {
+  background: #ffffff !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] .lg-switch-row {
+  background: #ffffff !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+}
+html[data-lg-theme="zine"] .lg-switch-row span.lg-sw-label { color: var(--z-ink) !important; font-family: var(--z-mono); font-size: 12px; }
+html[data-lg-theme="zine"] .lg-switch-slider { border: 1.5px solid var(--z-ink) !important; background: #e5e5dc !important; }
+html[data-lg-theme="zine"] .lg-switch input:checked + .lg-switch-slider { background: var(--z-yellow) !important; }
+html[data-lg-theme="zine"] .lg-switch-slider::before { background: var(--z-ink) !important; }
+html[data-lg-theme="zine"] .lg-preset-btn { background: #fff !important; color: #111 !important; border: 1.5px solid #111 !important; border-radius: 0 !important; font-family: var(--z-mono) !important; }
+html[data-lg-theme="zine"] .table > thead > tr > th,
+html[data-lg-theme="zine"] .table > tbody > tr > td { border-color: var(--z-line) !important; }
+html[data-lg-theme="zine"] .table-hover > tbody > tr:hover > td { background: var(--z-yellow-soft) !important; }
+
+/* Login Card Speed-lines */
+html[data-lg-theme="zine"] [class*="LoginFormContainer"] .bg-white,
+html[data-lg-theme="zine"] form.bg-white {
+  background-image: repeating-conic-gradient(from -12deg at 105% -5%, rgba(17,17,17,0.03) 0deg 2deg, transparent 2deg 9deg) !important;
+}
+
+/* =====================================================================
+   ZINE STYLING UNTUK KARTU VPS INFO DI HOME & TOMBOL SWITCHER
+   ===================================================================== */
+html[data-lg-theme="zine"] .lg-vps-hero {
+  display: block !important;
+  position: relative;
+  background: #ffffff;
+  border: 2px solid var(--z-ink);
+  box-shadow: 4px 4px 0 var(--z-ink);
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  background-image: repeating-conic-gradient(from -15deg at 102% 0%, rgba(17,17,17,0.035) 0deg 1.8deg, transparent 1.8deg 8.5deg);
+}
+html[data-lg-theme="zine"] .lg-vps-hero::before,
+html[data-lg-theme="zine"] .lg-vps-hero::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+html[data-lg-theme="zine"] .lg-vps-hero::before { top: -6px; left: -6px; border-top: 2px solid var(--z-muted); border-left: 2px solid var(--z-muted); }
+html[data-lg-theme="zine"] .lg-vps-hero::after { bottom: -6px; right: -6px; border-bottom: 2px solid var(--z-muted); border-right: 2px solid var(--z-muted); }
+
+html[data-lg-theme="zine"] .lg-zh-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+html[data-lg-theme="zine"] .lg-zh-pill {
+  font-family: var(--z-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1.5px solid var(--z-ink); border-radius: 999px; padding: 4px 12px; background: #fff; color: var(--z-ink);
+}
+html[data-lg-theme="zine"] .lg-zh-issue { font-family: var(--z-mono); font-size: 11px; color: var(--z-muted); letter-spacing: 0.06em; }
+html[data-lg-theme="zine"] .lg-zh-headline {
+  font-family: var(--z-display); font-weight: 900; font-style: italic; text-transform: uppercase;
+  font-size: clamp(1.45rem, 5.2vw, 2.2rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--z-ink); margin: 0 0 10px;
+}
+html[data-lg-theme="zine"] .lg-zh-hl {
+  display: inline-block; padding: 0 6px;
+  background: linear-gradient(transparent 54%, var(--z-yellow) 54% 96%, transparent 96%);
+}
+html[data-lg-theme="zine"] .lg-zh-sub { font-size: 13px; color: var(--z-muted); margin: 0; }
+
+html[data-lg-theme="zine"] .lg-vps-outer {
+  position: relative;
+  padding: 12px;
+  background-color: #ffffff;
+  background-image: radial-gradient(var(--z-dot) 1px, transparent 1px);
+  background-size: 7px 7px;
+  border: 2px solid var(--z-ink);
+  box-shadow: 4px 4px 0 var(--z-ink);
+  border-radius: 0;
+  backdrop-filter: none;
+}
+html[data-lg-theme="zine"] .lg-vps-inner {
+  background: #ffffff;
+  border: 1.5px solid var(--z-ink);
+  padding: 16px;
+  border-radius: 0;
+}
+html[data-lg-theme="zine"] .lg-vps-head { border-bottom: 1.5px solid var(--z-line); padding-bottom: 10px; margin-bottom: 14px; color: var(--z-ink); }
+html[data-lg-theme="zine"] .lg-vps-eyebrow { font-family: var(--z-mono); font-size: 11px; color: var(--z-muted); letter-spacing: 0.08em; }
+html[data-lg-theme="zine"] .lg-vps-dot { background: #fff; border: 2px solid #ea580c; box-shadow: none; }
+html[data-lg-theme="zine"] .lg-vps-big {
+  font-family: var(--z-display); font-weight: 900; font-style: italic; font-size: clamp(2rem, 7vw, 2.8rem);
+  color: var(--z-ink); line-height: 1; letter-spacing: -0.04em;
+}
+html[data-lg-theme="zine"] .lg-vps-big-sub { font-family: var(--z-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--z-muted); font-weight: 700; text-transform: uppercase; }
+html[data-lg-theme="zine"] .lg-vps-meter-card {
+  background: var(--z-paper); border: 1.5px solid var(--z-ink); border-radius: 0; padding: 11px 12px;
+}
+html[data-lg-theme="zine"] .lg-vps-m-label { font-family: var(--z-mono); color: var(--z-muted); }
+html[data-lg-theme="zine"] .lg-vps-m-val { font-family: var(--z-display); font-style: italic; color: var(--z-ink); }
+html[data-lg-theme="zine"] .lg-vps-m-sub { font-family: var(--z-mono); color: var(--z-muted); }
+html[data-lg-theme="zine"] .lg-vps-bar { background: #efefea; border: 1.5px solid var(--z-ink); border-radius: 0; height: 9px; }
+html[data-lg-theme="zine"] .lg-vps-fill { background: var(--z-yellow); border-radius: 0; box-shadow: none; }
+html[data-lg-theme="zine"] .lg-vps-fill.warn { background: #fb923c; }
+html[data-lg-theme="zine"] .lg-vps-fill.high { background: var(--z-red); }
+html[data-lg-theme="zine"] .lg-vps-sec-title {
+  background: var(--z-ink); color: #fff; font-family: var(--z-mono); padding: 4px 10px;
+  display: inline-block; margin-bottom: 8px;
+}
+html[data-lg-theme="zine"] .lg-vps-row { border-bottom: 1px solid var(--z-line); }
+html[data-lg-theme="zine"] .lg-vps-k { font-family: var(--z-mono); color: var(--z-muted); }
+html[data-lg-theme="zine"] .lg-vps-v { font-family: var(--z-mono); color: var(--z-ink); font-weight: 700; }
+html[data-lg-theme="zine"] .lg-vps-tag {
+  background: var(--z-yellow); color: var(--z-ink); border: 1.5px solid var(--z-ink);
+  border-radius: 0; font-family: var(--z-mono); font-weight: 700;
+}
+html[data-lg-theme="zine"] .lg-vps-note {
+  background: var(--z-yellow-soft); color: var(--z-ink); border: 1.5px solid var(--z-ink);
+  border-radius: 0; font-family: var(--z-mono);
+}
+html[data-lg-theme="zine"] .lg-vps-foot {
+  font-family: var(--z-mono); color: var(--z-muted); border-top: 1.5px dashed var(--z-line);
+}
+html[data-lg-theme="zine"] .lg-vps-home-footer { color: var(--z-muted); font-family: var(--z-mono); }
+
+/* Floating Switcher in Zine Mode */
+html[data-lg-theme="zine"] #lg-theme-switcher {
+  background: var(--z-yellow) !important;
+  color: var(--z-ink) !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+  font-family: var(--z-mono) !important;
+  backdrop-filter: none !important;
+}
+
+/* LG-PATCH-V7-START */
+/* 1. Fail-safe: VPS Spec Card hanya muncul di halaman Home (/) */
+body:not(.lg-is-home) #lg-vps-host {
+  display: none !important;
+}
+
+/* 2. Navbar seamless (kiri & kanan menyatu putih, 1 border hitam bawah) */
+html[data-lg-theme="zine"] [data-lg-navbar="1"],
+html[data-lg-theme="zine"] div:has(> div > #logo),
+html[data-lg-theme="zine"] .main-header .logo,
+html[data-lg-theme="zine"] .main-header .navbar {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-bottom: 2px solid var(--z-ink) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [data-lg-navbar-inner="1"],
+html[data-lg-theme="zine"] [data-lg-right-nav="1"],
+html[data-lg-theme="zine"] [class*="RightNavigation"],
+html[data-lg-theme="zine"] [data-lg-logo-wrap="1"],
+html[data-lg-theme="zine"] #logo {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] [data-lg-brand-link="1"],
+html[data-lg-theme="zine"] #logo a,
+html[data-lg-theme="zine"] a.font-header,
+html[data-lg-theme="zine"] .main-header .logo {
+  font-family: var(--z-display) !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  color: var(--z-ink) !important;
+  text-shadow: 2px 2px 0 var(--z-yellow) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+html[data-lg-theme="zine"] [data-lg-brand-link="1"]::before,
+html[data-lg-theme="zine"] #logo a::before,
+html[data-lg-theme="zine"] a.font-header::before,
+html[data-lg-theme="zine"] .main-header .logo::before {
+  content: attr(data-lg-kanji) !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  background: var(--z-yellow) !important;
+  background-image: none !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+  font-family: 'Noto Sans JP', var(--z-mono) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+html[data-lg-theme="zine"] [class*="RightNavigation"] > a,
+html[data-lg-theme="zine"] [class*="RightNavigation"] > button,
+html[data-lg-theme="zine"] [data-lg-right-nav="1"] > a,
+html[data-lg-theme="zine"] [data-lg-right-nav="1"] > button {
+  color: var(--z-ink) !important;
+  border-radius: 0 !important;
+  border: 1.5px solid transparent !important;
+}
+html[data-lg-theme="zine"] [class*="RightNavigation"] > a.active,
+html[data-lg-theme="zine"] [class*="RightNavigation"] > a[aria-current="page"],
+html[data-lg-theme="zine"] [data-lg-right-nav="1"] > a.active,
+html[data-lg-theme="zine"] [data-lg-right-nav="1"] > a[aria-current="page"] {
+  background: var(--z-yellow) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+}
+
+/* 3. Kartu StatBlock di dalam halaman Server (Address, Uptime, CPU, Memory, Disk, Network) */
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid var(--z-ink) !important;
+  border-left: 5px solid var(--z-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] p,
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] span,
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] div {
+  color: var(--z-ink) !important;
+  font-family: var(--z-mono) !important;
+}
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] .text-xs,
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] .text-gray-400,
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] .text-neutral-300,
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] .text-neutral-400 {
+  color: var(--z-muted) !important;
+}
+html[data-lg-theme="zine"] [data-lg-stat-card="1"] > div:first-child:has(svg) {
+  background: var(--z-yellow) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  color: var(--z-ink) !important;
+}
+
+/* 4. Kartu Grafik (CPU Load, Memory, Network) + Kanvas tajam di atas kertas putih */
+html[data-lg-theme="zine"] [data-lg-chart-card="1"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] [data-lg-chart-card="1"] > div:first-child {
+  border-bottom: 1.5px solid var(--z-line) !important;
+  margin-bottom: 6px !important;
+}
+html[data-lg-theme="zine"] [data-lg-chart-card="1"] h3,
+html[data-lg-theme="zine"] [data-lg-chart-card="1"] h2 {
+  font-family: var(--z-display) !important;
+  font-style: italic !important;
+  font-weight: 800 !important;
+  font-size: 0.95rem !important;
+  text-transform: uppercase !important;
+  color: var(--z-ink) !important;
+  display: inline-block !important;
+  padding: 0 5px !important;
+  background: linear-gradient(transparent 58%, var(--z-yellow) 58% 96%, transparent 96%) !important;
+}
+html[data-lg-theme="zine"] [data-lg-chart-card="1"] canvas {
+  filter: invert(0.92) hue-rotate(180deg) saturate(1.3) contrast(1.12) !important;
+}
+
+/* 5. Frame Terminal & Command Input */
+html[data-lg-theme="zine"] [data-lg-term-wrap="1"] {
+  background: #0d1117 !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+  backdrop-filter: none !important;
+}
+html[data-lg-theme="zine"] [data-lg-cmd-wrap="1"] {
+  background: #ffffff !important;
+  border: 2px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [data-lg-cmd-input="1"] {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--z-ink) !important;
+  font-family: var(--z-mono) !important;
+}
+/* LG-PATCH-V7-END */
+
+/* LG-PATCH-V8-START */
+html[data-lg-theme="zine"] [class*="FileObjectRow"]:not([data-lg-file-row="1"]) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-lg-theme="zine"] [data-lg-file-row="1"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1.5px solid var(--z-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 var(--z-ink) !important;
+  color: var(--z-ink) !important;
+  margin-bottom: 6px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+html[data-lg-theme="zine"] [data-lg-file-row="1"]:hover {
+  background: var(--z-yellow-soft) !important;
+  box-shadow: 4px 4px 0 var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [data-lg-file-row="1"] a,
+html[data-lg-theme="zine"] [data-lg-file-row="1"] p,
+html[data-lg-theme="zine"] [data-lg-file-row="1"] span,
+html[data-lg-theme="zine"] [data-lg-file-row="1"] div,
+html[data-lg-theme="zine"] [data-lg-file-row="1"] button {
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [data-lg-file-row="1"] svg[data-icon="folder"] {
+  color: #ca8a04 !important;
+  filter: none !important;
+}
+html[data-lg-theme="zine"] [data-lg-file-row="1"] svg:not([data-icon="folder"]) {
+  color: var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] [data-lg-file-row="1"] input[type="checkbox"] {
+  accent-color: var(--z-ink) !important;
+  border: 1.5px solid var(--z-ink) !important;
+  background: #ffffff !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+}
+html[data-lg-theme="zine"] [data-lg-file-row="1"] [class*="FileObjectRow"]:not([data-lg-file-row="1"]):hover {
+  background: transparent !important;
+}
+/* LG-PATCH-V8-END */
+
+/* LG-PATCH-V9-START */
+html[data-lg-theme="zine"] .lg-zh-headline {
+  min-height: 2.35em;
+}
+html[data-lg-theme="zine"] .lg-tw-line {
+  display: inline-block;
+  min-height: 1.08em;
+  max-width: 100%;
+}
+html[data-lg-theme="zine"] .lg-zh-hl {
+  max-width: 100%;
+  vertical-align: bottom;
+}
+html[data-lg-theme="zine"] .lg-zh-hl:empty {
+  padding: 0 !important;
+}
+html[data-lg-theme="zine"] .lg-tw-cursor {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.92em;
+  margin-left: 4px;
+  vertical-align: -0.06em;
+  background: var(--z-ink, #111111);
+  box-shadow: 2px 2px 0 var(--z-yellow, #ffd000);
+  transform: skewX(-12deg);
+  animation: lgTwBlink 0.72s steps(1, end) infinite;
+}
+@keyframes lgTwBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+/* LG-PATCH-V9-END */
+
+/* LG-PATCH-V10-START */
+/* Pulse LIVE dot */
+@keyframes lgLivePulse {
+  0%   { transform: scale(1);   box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55); }
+  70%  { transform: scale(1.1); box-shadow: 0 0 0 7px rgba(234, 88, 12, 0); }
+  100% { transform: scale(1);   box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+}
+html[data-lg-theme="zine"] .lg-vps-dot {
+  animation: lgLivePulse 1.8s ease-out infinite !important;
+}
+
+/* Efek offset stamp saat hover/tap di kartu server */
+html[data-lg-theme="zine"] [class*="ServerRow"] {
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+html[data-lg-theme="zine"] [class*="ServerRow"]:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+}
+
+/* Tegasin Toggle "SHOWING YOUR SERVERS" */
+html[data-lg-theme="zine"] input[type="checkbox"] + label {
+  border: 1.5px solid var(--z-ink) !important;
+  box-shadow: 2px 2px 0 var(--z-ink) !important;
+}
+html[data-lg-theme="zine"] input[type="checkbox"]:checked + label {
+  background: var(--z-yellow) !important;
+}
+
+/* Tombol expand/collapse Detail Spek */
+html[data-lg-theme="zine"] .lg-vps-sec-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--z-ink);
+  color: #ffffff;
+  border: 2px solid var(--z-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--z-yellow);
+  font-family: var(--z-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+html[data-lg-theme="zine"] .lg-vps-sec-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--z-yellow);
+}
+.lg-vps-spec-collapse.is-closed {
+  display: none !important;
+}
+/* LG-PATCH-V10-END */
+
+/* LG-PATCH-V11-START */
+/* Checkbox File Manager & Form (Zine / Manga) */
+html[data-lg-theme="zine"] #app input[type="checkbox"]:not(.sr-only):not(.hidden):not([role="switch"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  flex-shrink: 0 !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 13px 13px !important;
+  border: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background-color 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+/* Checked: kotak hitam + centang kuning tebal */
+html[data-lg-theme="zine"] #app input[type="checkbox"]:not(.sr-only):not(.hidden):not([role="switch"]):checked {
+  background-color: #111111 !important;
+  border-color: #111111 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffd000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 8.5L6.5 12L13 4.5'/%3E%3C/svg%3E") !important;
+  box-shadow: 2px 2px 0 #ffd000 !important;
+}
+
+/* Indeterminate (sebagian file dipilih di Select All) */
+html[data-lg-theme="zine"] #app input[type="checkbox"]:not(.sr-only):not(.hidden):not([role="switch"]):indeterminate {
+  background-color: #111111 !important;
+  border-color: #111111 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffd000' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M3.5 8H12.5'/%3E%3C/svg%3E") !important;
+  box-shadow: 2px 2px 0 #ffd000 !important;
+}
+
+/* Highlight baris file yang sedang dipilih */
+html[data-lg-theme="zine"] #app [class*="FileObjectRow"]:has(input[type="checkbox"]:checked),
+html[data-lg-theme="zine"] #app [class*="file_row"]:has(input[type="checkbox"]:checked),
+html[data-lg-theme="zine"] #app [class*="GreyRowBox"]:has(input[type="checkbox"]:checked),
+html[data-lg-theme="zine"] #app .lg-file-row:has(input[type="checkbox"]:checked) {
+  background-color: #fff3a1 !important;
+  border-color: #111111 !important;
+  box-shadow: 4px 4px 0 #111111 !important;
+}
+/* LG-PATCH-V11-END */
+
+/* LG-PATCH-V12-START */
+/* Judul Server Console (lebih tegas & hidup) */
+html[data-lg-theme="zine"] #app h1 {
+  font-family: var(--z-display, 'Unbounded', sans-serif) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #111111 !important;
+  text-shadow: 2px 2px 0 #ffd000 !important;
+}
+
+/* Terminal & Command Bar menyatu (aman untuk xterm.js FitAddon) */
+html[data-lg-theme="zine"] #app [class*="terminal"] {
+  border: 2px solid #111111 !important;
+  border-top: 6px solid #ffd000 !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 #111111 !important;
+  background-color: #0d0f14 !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-theme="zine"] #app .xterm-viewport::-webkit-scrollbar {
+  width: 8px !important;
+}
+html[data-lg-theme="zine"] #app .xterm-viewport::-webkit-scrollbar-track {
+  background: #0d0f14 !important;
+}
+html[data-lg-theme="zine"] #app .xterm-viewport::-webkit-scrollbar-thumb {
+  background: #ffd000 !important;
+  border: 1.5px solid #111111 !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="command_input"],
+html[data-lg-theme="zine"] #app input[placeholder*="command" i] {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-top: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-weight: 700 !important;
+  padding-left: 48px !important;
+  transition: background-color 0.12s ease !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="command_input"]::placeholder,
+html[data-lg-theme="zine"] #app input[placeholder*="command" i]::placeholder {
+  color: #71717a !important;
+  font-weight: 400 !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="command_input"]:focus,
+html[data-lg-theme="zine"] #app input[placeholder*="command" i]:focus {
+  background-color: #fffbeb !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="command_icon"] {
+  background-color: #ffd000 !important;
+  color: #111111 !important;
+  border-top: 2px solid #111111 !important;
+  border-right: 2px solid #111111 !important;
+  width: 38px !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="command_icon"] svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+}
+
+/* Grid StatBlock simetris: 7 kartu -> 2 baris penuh (4 cols desktop / 2 cols mobile) */
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+  margin-bottom: 14px !important;
+}
+
+@media (min-width: 768px) {
+  html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child {
+  grid-column: span 2 / span 2 !important;
+}
+
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :not(:first-child) {
+  grid-column: span 1 / span 1 !important;
+}
+
+/* Gaya Kartu StatBlock Zine + kontras tinggi */
+html[data-lg-theme="zine"] #app [class*="stat_block"] {
+  background-color: #ffffff !important;
+  border: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #111111 !important;
+  padding: 12px 14px 12px 16px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="stat_block"]:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0 #111111 !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="stat_block"]:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 #111111 !important;
+}
+
+/* Kartu pertama (Address) diberi highlight krem agar jadi fokus utama */
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child {
+  background-color: #fffbeb !important;
+}
+
+/* Stripe status di tepi kiri */
+html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="status_bar"] {
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 5px !important;
+  border-radius: 0 !important;
+  background-color: #ffd000 !important;
+}
+
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child [class*="status_bar"] {
+  background-color: #111111 !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="status_bar"][class*="bg-red"] {
+  background-color: #fb7185 !important;
+}
+
+/* Ikon kotak tajam kontras tinggi (hapus kotak abu-abu gelap bawaan) */
+html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="icon"] {
+  background-color: #ffd000 !important;
+  border: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 #111111 !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  margin-right: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="icon"] svg {
+  color: #111111 !important;
+  fill: currentColor !important;
+  font-size: 16px !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="icon"][class*="bg-red"] {
+  background-color: #fb7185 !important;
+}
+
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child [class*="icon"] {
+  background-color: #111111 !important;
+  box-shadow: 2px 2px 0 #ffd000 !important;
+}
+
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child [class*="icon"] svg {
+  color: #ffd000 !important;
+}
+
+/* Label & Angka StatBlock */
+html[data-lg-theme="zine"] #app [class*="stat_block"] p {
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #52525b !important;
+  margin-bottom: 2px !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="stat_block"] p + div {
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #111111 !important;
+  line-height: 1.3 !important;
+  height: auto !important;
+}
+
+html[data-lg-theme="zine"] #app div.grid:has(> [class*="stat_block"]):not(:has([class*="terminal"])) > :first-child p + div {
+  font-size: 15px !important;
+}
+
+@media (max-width: 767px) {
+  html[data-lg-theme="zine"] #app [class*="stat_block"] {
+    padding: 10px 10px 10px 13px !important;
+  }
+  html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="icon"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    margin-right: 9px !important;
+  }
+  html[data-lg-theme="zine"] #app [class*="stat_block"] [class*="icon"] svg {
+    font-size: 14px !important;
+  }
+  html[data-lg-theme="zine"] #app [class*="stat_block"] p {
+    font-size: 9.5px !important;
+  }
+  html[data-lg-theme="zine"] #app [class*="stat_block"] p + div {
+    font-size: 12px !important;
+  }
+}
+
+/* Header Strip Seragam di 3 Grafik (CPU LOAD, MEMORY, NETWORK) */
+html[data-lg-theme="zine"] #app [class*="chart_container"] {
+  border: 2px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #111111 !important;
+  background-color: #ffffff !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="chart_container"] > div:first-child {
+  background-color: #fffbeb !important;
+  border-bottom: 2px solid #111111 !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="chart_container"] > div:first-child h3 {
+  font-family: var(--z-mono, 'Space Mono', monospace) !important;
+  font-weight: 800 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  color: #111111 !important;
+  background: none !important;
+}
+
+html[data-lg-theme="zine"] #app [class*="chart_container"] > div:nth-child(2) {
+  padding: 10px 8px 6px !important;
+}
+/* LG-PATCH-V12-END */
