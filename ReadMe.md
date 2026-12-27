@@ -50,14 +50,12 @@
 
 ## Preview Screenshot
 
-> Simpan tangkapan layar yang sudah disensor (tanpa data pribadi, rekening, email, QRIS asli, atau foto privat) ke folder `docs/screenshots/`.
-
 | Halaman | Preview |
 | :--- | :--- |
-| **Dashboard Home & Live VPS Spec (Zine Mode)** | ![Dashboard Home & VPS Spec](docs/screenshots/dashboard-home-zine.jpg) |
-| **Admin Theme Studio (`/admin/liquid-glass`)** | ![Admin Theme Studio](docs/screenshots/admin-theme-studio.jpg) |
-| **Admin Store & Live Chat Inbox (`/admin/hfzz-store#inbox`)** | ![Admin Store & Live Chat Inbox](docs/screenshots/admin-store-inbox.jpg) |
-| **Admin Settings Store & QRIS (`/admin/hfzz-store/settings`)** | ![Admin Settings Store](docs/screenshots/admin-store-settings.jpg) |
+| **Dashboard Home & Live VPS Spec (Zine Mode)** | ![Dashboard Home & VPS Spec](https://LINK_GAMBAR_DASHBOARD.jpg) |
+| **Admin Theme Studio (`/admin/liquid-glass`)** | ![Admin Theme Studio](https://LINK_GAMBAR_THEME_STUDIO.jpg) |
+| **Admin Store & Live Chat Inbox (`/admin/hfzz-store#inbox`)** | ![Admin Store & Live Chat Inbox](https://LINK_GAMBAR_INBOX.jpg) |
+| **Admin Settings Store & QRIS (`/admin/hfzz-store/settings`)** | ![Admin Settings Store](https://LINK_GAMBAR_SETTINGS.jpg) |
 
 ---
 
@@ -151,12 +149,6 @@ Pterodactyl-StudioTheme/
 ├── LICENSE
 ├── install.sh
 ├── .gitignore
-├── docs/
-│   └── screenshots/
-│       ├── dashboard-home-zine.jpg
-│       ├── admin-theme-studio.jpg
-│       ├── admin-store-inbox.jpg
-│       └── admin-store-settings.jpg
 └── payload/
     ├── app/Http/Controllers/
     │   ├── Admin/LiquidGlassController.php
